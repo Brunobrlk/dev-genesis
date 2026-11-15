@@ -7,7 +7,7 @@
 <p align="center">
   <img alt="Ansible" src="https://img.shields.io/badge/Ansible-automation-black?logo=ansible&logoColor=white">
   <img alt="Fedora" src="https://img.shields.io/badge/Fedora-primary-51A2DA?logo=fedora&logoColor=white">
-  <img alt="Debian" src="https://img.shields.io/badge/Debian-supported-A81D33?logo=debian&logoColor=white">
+  <img alt="Debian" src="https://img.shields.io/badge/Debian-future-A81D33?logo=debian&logoColor=white">
   <img alt="KVM" src="https://img.shields.io/badge/KVM%2Flibvirt-virtualization-6E40C9">
   <img alt="License" src="https://img.shields.io/badge/License-MIT-green">
 </p>
@@ -16,21 +16,17 @@
 
 ## Overview
 
-`dev-genesis` is my Ansible project for rebuilding and maintaining a clean developer environment.
+`dev-genesis` is a project for rebuilding and maintaining a clean developer environment.
 
 It replaces one-off shell setup scripts with a structured, repeatable, and safer automation model for:
 
-* workstation setup
-* package installation/removal
-* dotfiles bootstrap
+* Full workstation setup
+* dotfiles installation
 * desktop/display-specific configuration
-* Android development setup
-* Docker Engine setup
 * KVM/libvirt host setup
 * workstation backup and restore
 * local Linux VM backup and restore
-
-The project is designed to grow across distros and machine profiles without becoming a pile of disconnected scripts.
+* Nvidia setup
 
 ---
 
@@ -61,21 +57,17 @@ dev-genesis/
 │   └── workstation/
 ├── playbooks/
 ├── roles/
-├── vars/
 ├── templates/
-├── files/
-└── vault/
+└── vars/
 ```
 
 | Directory      | Purpose                                             |
 | -------------- | --------------------------------------------------- |
+| `inventories/` | Machine identity and target groups                  |
 | `playbooks/`   | User-facing entry points                            |
 | `roles/`       | Reusable automation units                           |
-| `vars/`        | Catalogs, package lists, VM data, role inputs       |
-| `inventories/` | Machine identity and target groups                  |
 | `templates/`   | Generated configuration files                       |
-| `files/`       | Static support files                                |
-| `vault/`       | Private/secret values, excluded from normal commits |
+| `vars/`        | Catalogs, package lists, VM data, role inputs       |
 
 ---
 
@@ -93,30 +85,29 @@ dotfiles_profile: modern
 ```
 
 The `checkhost` role validates machine identity before running opinionated or destructive setup.
-
 This avoids accidentally applying workstation automation to the wrong machine.
 
 ---
 
 ## Main playbooks
 
-| Playbook                        | Purpose                                           |
-| ------------------------------- | ------------------------------------------------- |
-| `playbooks/workstation.yml`     | Full developer workstation setup                  |
-| `playbooks/setup_dotfiles.yml`  | Dotfiles only                                     |
-| `playbooks/backup.yml`          | Backup workstation data                           |
-| `playbooks/restore.yml`         | Restore workstation data                          |
-| `playbooks/setup_vms.yml`       | Prepare virtualization host and restore local VMs |
-| `playbooks/backup_vms.yml`      | Back up local Linux libvirt VMs                   |
-| `playbooks/restore_vms.yml`     | Restore local Linux libvirt VMs                   |
-| `playbooks/setup_nvidia.yml`    | NVIDIA setup, intentionally isolated              |
-| `playbooks/setup_vm_guests.yml` | Guest VM configuration, intentionally isolated    |
+| Playbook                             | Purpose                                           |
+| ------------------------------------ | ------------------------------------------------- |
+| `playbooks/setup_workstation.yml`    | Full developer workstation setup                  |
+| `playbooks/configure_dotfiles.yml`   | Dotfiles only                                     |
+| `playbooks/backup_workstation.yml`   | Backup workstation data                           |
+| `playbooks/restore_workstation.yml`  | Restore workstation data                          |
+| `playbooks/setup_virtualization.yml` | Prepare virtualization host and restore local VMs |
+| `playbooks/backup_vms.yml`           | Back up local Linux libvirt VMs                   |
+| `playbooks/restore_vms.yml`          | Restore local Linux libvirt VMs                   |
+| `playbooks/setup_nvidia.yml`         | NVIDIA setup, intentionally isolated              |
+| `playbooks/provision_vm_guests.yml`  | Guest VM configuration, intentionally isolated    |
 
 ---
 
 ## Workstation flow
 
-`playbooks/workstation.yml` runs focused roles directly:
+`playbooks/setup_workstation.yml` runs focused roles directly:
 
 | Role                  | Responsibility                                 |
 | --------------------- | ---------------------------------------------- |
@@ -211,7 +202,7 @@ run dotfiles installer
 let dotfiles own shell/desktop/app configuration
 ```
 
-The current role trusts the dotfiles repo convention and expects an installer at the repository root.
+The current role trusts the dotfiles repo convention and expects an installer script `install.sh` at the repository root.
 
 ---
 
@@ -320,22 +311,6 @@ Use a Linux-native filesystem for `backup_restore_root`. The backup checks allow
 `ext4`, `btrfs`, and `xfs`, and fail early on `exfat`, `vfat`, `ntfs`, and
 `ntfs3`. `ext4` is the recommended choice.
 
-Quick backup/restore test:
-
-```bash
-ansible-playbook -i inventories/workstation/hosts.yml playbooks/backup.yml \
-  -e confirm_backup=true \
-  -e 'backup_restore_catalog_file={{ playbook_dir }}/../vars/backup_restore/workstation_test.yml'
-
-ansible-playbook -i inventories/workstation/hosts.yml playbooks/restore.yml \
-  -e confirm_restore=true \
-  -e 'backup_restore_catalog_file={{ playbook_dir }}/../vars/backup_restore/workstation_test.yml'
-```
-
-The quick test catalog copies only a small sample set into
-`{{ backup_restore_root }}/_quick_test/` so backup and restore can be verified
-without copying the full workstation dataset.
-
 NVIDIA workflow:
 
 ```bash
@@ -353,8 +328,6 @@ ansible-playbook -i inventories/workstation/hosts.yml \
 The second invocation does not resume from a saved installer phase. It reruns
 the same isolated playbook idempotently and performs post-reboot verification
 when no additional reboot-requiring changes were made.
-
----
 
 ## License
 
