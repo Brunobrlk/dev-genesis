@@ -3,13 +3,16 @@
   ansible.builtin.import_role:
     name: checkhost
     tasks_from: android_dev
+  tags: [always]
 
 - name: Load Android development vars
   ansible.builtin.include_vars:
     file: "{{ playbook_dir }}/../vars/android_dev/main.yml"
+  tags: [always]
 
 - name: Validate Android development inputs
   ansible.builtin.import_tasks: validation.yml
+  tags: [always]
 
 - name: Install Android development dependencies
   ansible.builtin.import_tasks: dependencies.yml
