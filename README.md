@@ -153,7 +153,7 @@ software_install:
       url: https://brave-browser-rpm-release.s3.brave.com/brave-browser.repo
 
   - name: postman
-    method: common/archive_to_opt
+    method: multiplatform/archive_to_opt
     url: https://dl.pstmn.io/download/latest/linux64
     archive_name: postman.tar.gz
     destination: "{{ ansible_user_dir }}/opt/postman"
@@ -166,7 +166,7 @@ Supported install methods:
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Red Hat/Fedora     | `redhat/dnf`, `redhat/copr`, `redhat/rpm_url`, `redhat/rpm_repository`, `redhat/github_release_rpm`                                                                 |
 | Debian/Ubuntu/Mint | `debian/apt`, `debian/ppa`, `debian/deb_url`, `debian/apt_repository`, `debian/github_release_deb`                                                                  |
-| Common             | `common/appimage`, `common/archive_to_opt`, `common/github_release_archive`, `common/remote_script` |
+| Multiplatform             | `multiplatform/appimage`, `multiplatform/archive_to_opt`, `multiplatform/github_release_archive`, `multiplatform/remote_script` |
 
 Use the `software` role for simple install/remove operations. Use dedicated roles when setup has meaningful behavior beyond installing a package.
 

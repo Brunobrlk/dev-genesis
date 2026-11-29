@@ -109,7 +109,7 @@ software_install:
     package: yazi
 
   - name: jetbrains_mono_nerdfont
-    method: common/github_release_archive
+    method: multiplatform/github_release_archive
     github_repo: ryanoasis/nerd-fonts
     asset_pattern: JetBrainsMono.zip
     destination: "{{ ansible_user_dir }}/.local/share/fonts/JetBrainsMono"

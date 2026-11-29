@@ -10,15 +10,15 @@ software_install_allowed_methods:
   - debian/deb_url
   - debian/apt_repository
   - debian/github_release_deb
-  - common/package
-  - common/appimage
-  - common/archive_to_opt
-  - common/github_release_archive
-  - common/remote_script
+  - multiplatform/package
+  - multiplatform/appimage
+  - multiplatform/archive_to_opt
+  - multiplatform/github_release_archive
+  - multiplatform/remote_script
 
 software_remove_allowed_methods:
   - redhat/dnf
   - debian/apt
-  - common/package
-  - common/appimage
-  - common/archive_to_opt
+  - multiplatform/package
+  - multiplatform/appimage
+  - multiplatform/archive_to_opt

@@ -9,6 +9,6 @@ restore_confirm: "{{ confirm_restore | default(false) }}"
 
 restore_dependencies:
   - name: restore-dependencies
-    method: common/package
+    method: multiplatform/package
     packages:
       - rsync

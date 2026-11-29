@@ -1,7 +1,7 @@
 ---
 - name: Resolve GitHub release archive asset for {{ software_label }}
   ansible.builtin.include_tasks:
-    file: "{{ role_path }}/tasks/install/common/resolve_github_release_asset.yml"
+    file: "{{ role_path }}/tasks/install/shared/resolve_github_release_asset.yml"
 
 - name: Ensure destination exists for {{ software_label }}
   ansible.builtin.file:

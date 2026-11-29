@@ -4,6 +4,6 @@ backup_catalog_root: "{{ backup_restore_root }}"
 
 backup_dependencies:
   - name: backup-dependencies
-    method: common/package
+    method: multiplatform/package
     packages:
       - rsync

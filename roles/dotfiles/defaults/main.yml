@@ -4,7 +4,7 @@ dotfiles_repo_version: master
 
 dotfiles_dependencies:
   - name: dotfiles-dependencies
-    method: common/package
+    method: multiplatform/package
     packages:
       - git
       - rsync

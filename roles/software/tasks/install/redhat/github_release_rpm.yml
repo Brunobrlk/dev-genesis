@@ -17,7 +17,7 @@
 
 - name: Resolve GitHub release RPM asset for {{ software_label }}
   ansible.builtin.include_tasks:
-    file: "{{ role_path }}/tasks/install/common/resolve_github_release_asset.yml"
+    file: "{{ role_path }}/tasks/install/shared/resolve_github_release_asset.yml"
 
 - name: Install or upgrade {{ software_label }} from GitHub release RPM
   become: true

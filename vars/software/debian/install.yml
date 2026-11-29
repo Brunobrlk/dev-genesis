@@ -52,7 +52,7 @@ software_install:
     package: fd-find
 
   - name: postman
-    method: common/archive_to_opt
+    method: multiplatform/archive_to_opt
     url: https://dl.pstmn.io/download/latest/linux64
     archive_name: postman.tar.gz
     destination: "{{ ansible_user_dir }}/opt/postman"
@@ -60,7 +60,7 @@ software_install:
     creates: "{{ ansible_user_dir }}/opt/postman/Postman"
 
   - name: jetbrains_mono_nerdfont
-    method: common/github_release_archive
+    method: multiplatform/github_release_archive
     github_repo: ryanoasis/nerd-fonts
     asset_pattern: JetBrainsMono.zip
     destination: "{{ ansible_user_dir }}/.local/share/fonts/JetBrainsMono"
