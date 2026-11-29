@@ -166,7 +166,7 @@ Supported install methods:
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Red Hat/Fedora     | `redhat/dnf`, `redhat/copr`, `redhat/rpm_url`, `redhat/rpm_repository`, `redhat/github_release_rpm`                                                                 |
 | Debian/Ubuntu/Mint | `debian/apt`, `debian/ppa`, `debian/deb_url`, `debian/apt_repository`, `debian/github_release_deb`                                                                  |
-| Common             | `common/package`, `common/appimage`, `common/archive_to_opt`, `common/archive_to_fonts`, `common/github_release_archive`, `common/git_repo`, `common/remote_script` |
+| Common             | `common/appimage`, `common/archive_to_opt`, `common/github_release_archive`, `common/remote_script` |
 
 Use the `software` role for simple install/remove operations. Use dedicated roles when setup has meaningful behavior beyond installing a package.
 

@@ -13,9 +13,7 @@ software_install_allowed_methods:
   - common/package
   - common/appimage
   - common/archive_to_opt
-  - common/archive_to_fonts
   - common/github_release_archive
-  - common/git_repo
   - common/remote_script
 
 software_remove_allowed_methods:

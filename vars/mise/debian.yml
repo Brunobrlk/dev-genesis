@@ -1,7 +1,7 @@
 ---
 mise_install:
   - name: mise-prerequisites
-    method: common/package
+    method: debian/apt
     packages:
       - curl
       - gpg

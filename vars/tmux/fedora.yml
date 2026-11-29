@@ -1,7 +1,7 @@
 ---
 tmux_install:
   - name: tmux
-    method: common/package
+    method: redhat/dnf
     packages:
       - tmux
       - git
