@@ -1,6 +1,6 @@
 ---
 mise_install:
   - name: mise
-    method: redhat/copr
+    method: fedora/copr
     copr: jdxcode/mise
     package: mise

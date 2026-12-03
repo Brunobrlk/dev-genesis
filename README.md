@@ -138,11 +138,11 @@ Example:
 
 ```yaml
 software_install:
-  - method: redhat/dnf
+  - method: fedora/dnf
     package: bat
 
   - name: brave
-    method: redhat/rpm_repository
+    method: fedora/rpm_repository
     package: brave-browser
     repo:
       mode: repofile_url
@@ -160,10 +160,10 @@ software_install:
 Supported install methods:
 
 | Family             | Methods                                                                                                                                                             |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Red Hat/Fedora     | `redhat/dnf`, `redhat/copr`, `redhat/rpm_url`, `redhat/rpm_repository`, `redhat/github_release_rpm`                                                                 |
-| Debian/Ubuntu/Mint | `debian/apt`, `debian/ppa`, `debian/deb_url`, `debian/apt_repository`, `debian/github_release_deb`                                                                  |
-| Multiplatform             | `multiplatform/appimage`, `multiplatform/archive_to_opt`, `multiplatform/github_release_archive`, `multiplatform/remote_script` |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------|
+| Red Hat/Fedora     | `fedora/dnf`, `fedora/copr`, `fedora/rpm_url`, `fedora/rpm_repository`, `fedora/github_release_rpm`                              |
+| Debian/Ubuntu/Mint | `debian/apt`, `debian/ppa`, `debian/deb_url`, `debian/apt_repository`, `debian/github_release_deb`                               |
+| Multiplatform      | `multiplatform/appimage`, `multiplatform/archive_to_opt`, `multiplatform/github_release_archive`, `multiplatform/remote_script`  |
 
 Use the `software` role for simple install/remove operations. Use dedicated roles when setup has meaningful behavior beyond installing a package.
 

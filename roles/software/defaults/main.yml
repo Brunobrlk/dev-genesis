@@ -1,10 +1,10 @@
 ---
 software_install_allowed_methods:
-  - redhat/dnf
-  - redhat/copr
-  - redhat/rpm_url
-  - redhat/rpm_repository
-  - redhat/github_release_rpm
+  - fedora/dnf
+  - fedora/copr
+  - fedora/rpm_url
+  - fedora/rpm_repository
+  - fedora/github_release_rpm
   - debian/apt
   - debian/ppa
   - debian/deb_url
@@ -17,7 +17,7 @@ software_install_allowed_methods:
   - multiplatform/remote_script
 
 software_remove_allowed_methods:
-  - redhat/dnf
+  - fedora/dnf
   - debian/apt
   - multiplatform/package
   - multiplatform/appimage

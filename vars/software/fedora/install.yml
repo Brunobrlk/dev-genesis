@@ -1,85 +1,85 @@
 ---
 software_install:
-  - method: redhat/dnf
+  - method: fedora/dnf
     package: bat
 
-  - method: redhat/dnf
+  - method: fedora/dnf
     package: btop
 
-  - method: redhat/dnf
+  - method: fedora/dnf
     package: curl
 
-  - method: redhat/dnf
+  - method: fedora/dnf
     package: wget
 
-  - method: redhat/dnf
+  - method: fedora/dnf
     package: git
 
-  - method: redhat/dnf
+  - method: fedora/dnf
     package: jq
 
-  - method: redhat/dnf
+  - method: fedora/dnf
     package: make
 
-  - method: redhat/dnf
+  - method: fedora/dnf
     package: cmake
 
-  - method: redhat/dnf
+  - method: fedora/dnf
     package: gcc
 
-  - method: redhat/dnf
+  - method: fedora/dnf
     package: gcc-c++
 
-  - method: redhat/dnf
+  - method: fedora/dnf
     package: clang 
 
-  - method: redhat/dnf
+  - method: fedora/dnf
     package: ninja-build 
 
-  - method: redhat/dnf
+  - method: fedora/dnf
     package: clang-tools-extra 
 
-  - method: redhat/dnf
+  - method: fedora/dnf
     package: unzip
 
-  - method: redhat/dnf
+  - method: fedora/dnf
     package: tar
 
-  - method: redhat/dnf
+  - method: fedora/dnf
     package: fzf
 
-  - method: redhat/dnf
+  - method: fedora/dnf
     package: ripgrep
 
-  - method: redhat/dnf
+  - method: fedora/dnf
     package: fd-find
 
-  - method: redhat/dnf
+  - method: fedora/dnf
     package: neovim
 
-  - method: redhat/dnf
+  - method: fedora/dnf
     package: translate-shell
 
-  - method: redhat/dnf
+  - method: fedora/dnf
     package: trash-cli
 
-  - method: redhat/dnf
+  - method: fedora/dnf
     package: rofi
 
-  - method: redhat/dnf
+  - method: fedora/dnf
     package: rofimoji
 
-  - method: redhat/dnf
+  - method: fedora/dnf
     package: fastfetch
 
-  - method: redhat/dnf
+  - method: fedora/dnf
     package: alacritty
 
-  - method: redhat/dnf
+  - method: fedora/dnf
     package: diff-so-fancy
 
   - name: brave
-    method: redhat/rpm_repository
+    method: fedora/rpm_repository
     package: brave-browser
     repo:
       mode: repofile_url
@@ -87,24 +87,24 @@ software_install:
       url: https://brave-browser-rpm-release.s3.brave.com/brave-browser.repo
 
   - name: dbeaver
-    method: redhat/github_release_rpm
+    method: fedora/github_release_rpm
     package: dbeaver-ce
     github_repo: dbeaver/dbeaver
     asset_pattern: dbeaver-ce-{version}-linux-x86_64.rpm
     gpg_check: false
 
   - name: scrcpy
-    method: redhat/copr
+    method: fedora/copr
     copr: zeno/scrcpy
     package: scrcpy
 
   - name: starship
-    method: redhat/copr
+    method: fedora/copr
     copr: atim/starship
     package: starship
 
   - name: yazi
-    method: redhat/copr
+    method: fedora/copr
     copr: lihaohong/yazi
     package: yazi
 

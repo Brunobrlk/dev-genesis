@@ -1,7 +1,7 @@
 ---
 software_remove:
   - name: fedora-installer-flatpak-leftovers
-    method: redhat/dnf
+    method: fedora/dnf
     packages:
       - slitherer
       - anaconda-live
@@ -17,5 +17,5 @@ software_remove:
       - flatpak-libs
 
   - name: snapd
-    method: redhat/dnf
+    method: fedora/dnf
     package: snapd
