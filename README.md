@@ -53,8 +53,7 @@ It replaces one-off shell setup scripts with a structured, repeatable, and safer
 dev-genesis/
 ├── ansible.cfg
 ├── requirements.yml
-├── inventories/
-│   └── workstation/
+├── inventory/
 ├── playbooks/
 ├── roles/
 ├── templates/
@@ -63,7 +62,7 @@ dev-genesis/
 
 | Directory      | Purpose                                             |
 | -------------- | --------------------------------------------------- |
-| `inventories/` | Machine identity and target groups                  |
+| `inventory/`   | Machine identity and target groups                  |
 | `playbooks/`   | User-facing entry points                            |
 | `roles/`       | Reusable automation units                           |
 | `templates/`   | Generated configuration files                       |
@@ -76,8 +75,6 @@ dev-genesis/
 The workstation inventory declares the machine identity explicitly:
 
 ```yaml
-machine_profile: workstation
-
 target_distro: fedora
 desktop_environment: kde
 display_server: wayland
@@ -278,19 +275,14 @@ collections:
 
 ```yaml
 all:
-  children:
+  hosts:
     workstation:
-      hosts:
-        workstation_local:
-          ansible_connection: local
-          ansible_host: localhost
+      ansible_connection: local
 ```
 
 Example host vars:
 
 ```yaml
-machine_profile: workstation
-
 target_distro: fedora
 desktop_environment: kde
 display_server: wayland
@@ -314,13 +306,13 @@ Use a Linux-native filesystem for `backup_restore_root`. The backup checks allow
 NVIDIA workflow:
 
 ```bash
-ansible-playbook -i inventories/workstation/hosts.yml \
+ansible-playbook -i inventory/hosts.yml \
   playbooks/setup_nvidia.yml \
   -e confirm_nvidia_setup=true
 
 sudo reboot
 
-ansible-playbook -i inventories/workstation/hosts.yml \
+ansible-playbook -i inventory/hosts.yml \
   playbooks/setup_nvidia.yml \
   -e confirm_nvidia_setup=true
 ```

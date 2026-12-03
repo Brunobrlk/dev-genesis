@@ -1,6 +1,6 @@
 ---
 - name: Setup VM guests
-  hosts: linux_vms:windows_vms
+  hosts: vms
   gather_facts: true
 
   pre_tasks:
@@ -14,6 +14,6 @@
         - checkhost
 
   roles:
-    - role: vm_guest
+    - role: dotfiles
       tags:
         - vm_guest

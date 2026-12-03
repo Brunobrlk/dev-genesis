@@ -1,6 +1,7 @@
 ---
-machine_profile: workstation
-
+# ======================
+# Core
+# ======================
 target_distro: fedora
 desktop_environment: kde
 display_server: wayland
@@ -32,3 +33,8 @@ detected_machine_name: >-
     | regex_replace('-+$', '')
   }}
 backup_restore_root: "{{ backup_destination_root }}/workstation/{{ detected_machine_name }}/{{ backup_date }}/home"
+
+# ======================
+# Mise
+# ======================
+mise_configure_bash: false

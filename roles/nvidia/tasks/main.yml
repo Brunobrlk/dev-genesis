@@ -54,7 +54,7 @@
       sudo reboot
 
       After reboot, run:
-      ansible-playbook -i inventories/workstation/hosts.yml \
+      ansible-playbook -i inventory/hosts.yml \
         playbooks/setup_nvidia.yml \
         -e confirm_nvidia_setup=true
   when: nvidia_reboot_required | bool

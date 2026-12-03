@@ -2,8 +2,6 @@
 - name: Validate workstation identity
   ansible.builtin.assert:
     that:
-      - machine_profile is defined
-      - machine_profile == 'workstation'
       - target_distro is defined
       - target_distro in ['fedora', 'debian']
       - desktop_environment is defined
@@ -11,8 +9,7 @@
       - display_server is defined
       - display_server in ['xorg', 'wayland']
     fail_msg: >-
-      Invalid workstation target. Configure machine_profile=workstation,
-      target_distro, desktop_environment, and display_server.
+      Invalid workstation target. Configure target_distro, desktop_environment, and display_server.
 
 - name: Validate Fedora target matches detected distro
   ansible.builtin.assert:
