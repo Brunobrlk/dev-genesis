@@ -7,11 +7,14 @@ desktop_environment: kde
 display_server: wayland
 dotfiles_profile: modern
 
-confirm_dotfiles_setup: true
 confirm_backup: false
 confirm_restore: false
 confirm_nvidia_setup: false
 
+
+# ======================
+# Dotfiles
+# ======================
 dotfiles_repo_url: "https://github.com/Brunobrlk/dotfiles.git"
 
 external_drive_mount: "/run/media/{{ ansible_user_id }}/Bruno"
@@ -37,3 +40,24 @@ backup_restore_root: "{{ backup_destination_root }}/workstation/{{ detected_mach
 # Mise
 # ======================
 mise_configure_bash: false
+
+# ======================
+# Android
+# ======================
+android_avd_system_images: # Candidate to host vars
+  - "system-images;android-36;default;x86_64"
+  - "system-images;android-36;google_apis;x86_64"
+  - "system-images;android-36;google_apis_ps16k;x86_64"
+  - "system-images;android-36;google_apis_playstore;x86_64"
+  - "system-images;android-35;google_apis;x86_64"
+  - "system-images;android-34;google_apis;x86_64"
+  - "system-images;android-33;google_apis;x86_64"
+  - "system-images;android-32;google_apis;x86_64"
+  - "system-images;android-31;google_apis;x86_64"
+  - "system-images;android-30;google_apis;x86_64"
+  - "system-images;android-29;google_apis;x86_64"
+  - "system-images;android-28;google_apis;x86_64"
+  - "system-images;android-27;google_apis;x86_64"
+  - "system-images;android-26;google_apis;x86_64"
+  - "system-images;android-25;google_apis;x86_64"
+  - "system-images;android-24;google_apis;x86_64"

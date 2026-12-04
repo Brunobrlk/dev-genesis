@@ -1,0 +1,4 @@
+android_cmdline_tools_zip_name: "android_cmdline_tools.zip"
+android_cmdline_tools_dir: "{{ android_sdk_root }}/cmdline-tools/latest"
+android_sdkmanager_path: "{{ android_cmdline_tools_dir }}/bin/sdkmanager"
+android_avdmanager_path: "{{ android_cmdline_tools_dir }}/bin/avdmanager"

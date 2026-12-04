@@ -1,9 +1,0 @@
----
-- name: Validate Android development target
-  ansible.builtin.assert:
-    that:
-      - target_distro is defined
-      - target_distro in ['fedora', 'debian']
-    fail_msg: >-
-      Refusing to setup Android development environment.
-      This role is only supported for Linux workstation targets using fedora or debian target_distro.

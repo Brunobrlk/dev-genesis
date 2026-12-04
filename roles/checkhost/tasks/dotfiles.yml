@@ -11,8 +11,5 @@
       - dotfiles_repo_url is defined
       - dotfiles_repo_url is string
       - dotfiles_repo_url | length > 0
-      - confirm_dotfiles_setup is defined
-      - confirm_dotfiles_setup | bool
     fail_msg: >-
-      Refusing to run dotfiles setup. Configure dotfiles_profile,
-      dotfiles_repo_url, and confirm_dotfiles_setup=true.
+      Refusing to run dotfiles setup. Configure dotfiles_profile and dotfiles_repo_url

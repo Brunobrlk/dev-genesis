@@ -291,7 +291,6 @@ desktop_environment: kde
 display_server: wayland
 dotfiles_profile: modern
 
-confirm_dotfiles_setup: true
 confirm_backup: false
 confirm_restore: false
 confirm_nvidia_setup: false
