@@ -42,7 +42,7 @@ It replaces one-off shell setup scripts with a structured, repeatable, and safer
 | KVM/libvirt host   |          Active | QEMU, libvirt services, permissions, tuned profile       |
 | Backup/restore     |          Active | Workstation data backup/restore with confirmation flags  |
 | VM backup/restore  |          Active | Local Linux libvirt VM disk/XML backup and restore       |
-| NVIDIA             |         Partial | Separate two-run playbook workflow, not runtime-tested   |
+| NVIDIA             |          Active | Separate two-run playbook workflow                       |
 | VM guest config    | Planned/skipped | Separate playbook, not part of the current test path     |
 
 ---
@@ -115,7 +115,7 @@ This avoids accidentally applying workstation automation to the wrong machine.
 | `display`             | Display-server-specific setup: Xorg or Wayland |
 | `optimize`            | System-level workstation tuning                |
 | `mise`                | Runtime/tool version manager setup             |
-| `platformio`          | PlatformIO Core, shell commands, Linux udev rules |
+| `platformio`          | PlatformIO Core, shell commands, udev rules    |
 | `android_dev`         | Android SDK, AVDs, Android Studio versions     |
 | `docker`              | Docker Engine and user permissions             |
 | `virtualization_host` | KVM/libvirt host setup                         |
@@ -160,7 +160,7 @@ software_install:
 Supported install methods:
 
 | Family             | Methods                                                                                                                                                             |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------|
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------|
 | Red Hat/Fedora     | `fedora/dnf`, `fedora/copr`, `fedora/rpm_url`, `fedora/rpm_repository`, `fedora/github_release_rpm`                              |
 | Debian/Ubuntu/Mint | `debian/apt`, `debian/ppa`, `debian/deb_url`, `debian/apt_repository`, `debian/github_release_deb`                               |
 | Multiplatform      | `multiplatform/appimage`, `multiplatform/archive_to_opt`, `multiplatform/github_release_archive`, `multiplatform/remote_script`  |
@@ -175,19 +175,20 @@ Some tools get their own role because they need validation, configuration, gener
 
 | Role                         | Why it is dedicated                                           |
 | ---------------------------- | ------------------------------------------------------------- |
+| `android_dev`                | SDK root, command-line tools, licenses, AVDs, Studio archives |
+| `backup` / `restore`         | Explicit data movement with safety confirmation               |
+| `docker`                     | Official repository, packages, service, group membership      |
+| `dotfiles`                   | Clone and install a dotfiles repo using root `install.sh`     |
 | `mise`                       | Bash activation, completions, global runtime support          |
+| `nvidia`                     | Isolated two-run NVIDIA install and post-reboot verification  |
 | `platformio`                 | User-scope installer script, shell symlinks, Linux udev rules |
 | `tmux`                       | TPM and theme repository setup                                |
-| `android_dev`                | SDK root, command-line tools, licenses, AVDs, Studio archives |
-| `docker`                     | Official repository, packages, service, group membership      |
 | `virtualization_host`        | QEMU/libvirt packages, services, groups, ACLs, tuned profile  |
-| `backup` / `restore`         | Explicit data movement with safety confirmation               |
 | `vms_backup` / `vms_restore` | VM disk/XML backup and restore workflow                       |
-| `nvidia`                     | Isolated two-run NVIDIA install and post-reboot verification  |
 
 ---
 
-## Dotfiles
+### Dotfiles
 
 Dotfiles are intentionally kept in a separate repository.
 
@@ -203,7 +204,7 @@ The current role trusts the dotfiles repo convention and expects an installer sc
 
 ---
 
-## Android development
+### Android development
 
 The `android_dev` role manages:
 
@@ -225,7 +226,7 @@ This keeps Android Studio installation reproducible without depending on a chang
 
 ---
 
-## Virtualization
+### Virtualization
 
 The `virtualization_host` role prepares a local KVM/libvirt workstation host.
 
@@ -271,7 +272,9 @@ collections:
 
 ---
 
-## Example workstation inventory
+## Workstation example
+
+Inventory:
 
 ```yaml
 all:
@@ -280,7 +283,7 @@ all:
       ansible_connection: local
 ```
 
-Example host vars:
+Host vars:
 
 ```yaml
 target_distro: fedora
@@ -288,7 +291,6 @@ desktop_environment: kde
 display_server: wayland
 dotfiles_profile: modern
 
-confirm_workstation_setup: true
 confirm_dotfiles_setup: true
 confirm_backup: false
 confirm_restore: false
@@ -299,27 +301,29 @@ dotfiles_repo_url: "https://github.com/Brunobrlk/dotfiles.git"
 backup_restore_root: "/run/media/{{ ansible_user_id }}/Bruno/Backups/current"
 ```
 
-Use a Linux-native filesystem for `backup_restore_root`. The backup checks allow
-`ext4`, `btrfs`, and `xfs`, and fail early on `exfat`, `vfat`, `ntfs`, and
-`ntfs3`. `ext4` is the recommended choice.
+Use a Linux-native filesystem for `backup_restore_root`.
+The backup checks allow `ext4`, `btrfs`, and `xfs`, and fail early on `exfat`, `vfat`, `ntfs`, `ntfs3`. `ext4` is the recommended choice.
 
-NVIDIA workflow:
+Run `setup_workstation` workflow:
 
 ```bash
-ansible-playbook -i inventory/hosts.yml \
-  playbooks/setup_nvidia.yml \
+ansible-playbook playbook/setup_workstation.yml -K
+```
+
+Optionally run `setup_nvidia` workflow:
+
+```bash
+ansible-playbook playbooks/setup_nvidia.yml \
   -e confirm_nvidia_setup=true
 
 sudo reboot
 
-ansible-playbook -i inventory/hosts.yml \
-  playbooks/setup_nvidia.yml \
+ansible-playbook playbooks/setup_nvidia.yml \
   -e confirm_nvidia_setup=true
 ```
 
-The second invocation does not resume from a saved installer phase. It reruns
-the same isolated playbook idempotently and performs post-reboot verification
-when no additional reboot-requiring changes were made.
+The second invocation does not resume from a saved installer phase.
+It reruns the same isolated playbook idempotently and performs post-reboot verification when no additional reboot-requiring changes were made.
 
 ## License
 

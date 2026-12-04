@@ -7,7 +7,6 @@ desktop_environment: kde
 display_server: wayland
 dotfiles_profile: modern
 
-confirm_workstation_setup: true
 confirm_dotfiles_setup: true
 confirm_backup: false
 confirm_restore: false

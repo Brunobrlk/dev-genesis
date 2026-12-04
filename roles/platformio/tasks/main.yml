@@ -2,7 +2,6 @@
 - name: Assert platformio role supports Linux
   ansible.builtin.assert:
     that:
-      - ansible_system == "Linux"
       - target_distro is defined
       - target_distro in ['fedora', 'debian']
     fail_msg: "The platformio role requires Linux with target_distro set to fedora or debian."

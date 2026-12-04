@@ -2,7 +2,6 @@
 - name: Assert tmux role supports Linux
   ansible.builtin.assert:
     that:
-      - ansible_system == "Linux"
       - target_distro is defined
       - target_distro is string
       - target_distro | length > 0

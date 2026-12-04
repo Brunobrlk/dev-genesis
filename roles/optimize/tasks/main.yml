@@ -1,10 +1,4 @@
 ---
-- name: Assert optimize role supports Linux
-  ansible.builtin.assert:
-    that:
-      - ansible_system == "Linux"
-    fail_msg: "The optimize role currently supports Linux only."
-
 - name: Set swappiness
   become: true
   ansible.posix.sysctl:

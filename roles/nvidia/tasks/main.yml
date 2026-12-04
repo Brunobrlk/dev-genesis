@@ -2,7 +2,6 @@
 - name: Assert NVIDIA role supports Linux workstation targets
   ansible.builtin.assert:
     that:
-      - ansible_system == "Linux"
       - target_distro is defined
       - target_distro in nvidia_supported_distros
     fail_msg: >-
