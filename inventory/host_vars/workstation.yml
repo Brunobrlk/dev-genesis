@@ -44,6 +44,7 @@ mise_configure_bash: false
 # ======================
 # Android
 # ======================
+android_studio_archive_source_dir: "{{ ansible_env.HOME }}/Downloads/AndroidStudioVersions"
 android_environment_path: "{{ ansible_env.HOME }}/.local/share/mise/shims:{{ ansible_env.PATH }}"
 android_avd_system_images: # Candidate to host vars
   - "system-images;android-36;default;x86_64"
