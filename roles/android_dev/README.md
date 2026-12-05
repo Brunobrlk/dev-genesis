@@ -11,6 +11,7 @@ Installs and configures android components
 ### Vars
 
 - `android_cmdline_tools_url`: Link to download cmdline-tools
+- `android_studio_setup_enabled`: If `false`, android studio IDE won't be installed. If `true`, `android_studio_archive_source_dir` is required
 - `android_studio_archive_source_dir`: Path to folder containing android-studio-versions (.zip)
 - `android_home`: Set `ANDROID_HOME`
 - `android_sdk_root`: Set `ANDROID_SDK_ROOT`

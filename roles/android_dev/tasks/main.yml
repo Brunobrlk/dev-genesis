@@ -38,6 +38,7 @@
 
 - name: Setup Android Studio versions
   ansible.builtin.import_tasks: android_studio.yml
+  when: android_studio_setup_enabled | bool
   tags:
     - android_dev
     - android_studio
