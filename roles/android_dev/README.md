@@ -27,7 +27,7 @@ Installs and configures android components
 
 ```yaml
 ---
-- name: Setup developer workstation
+- name: Setup android
   hosts: workstation
   become: true
 
