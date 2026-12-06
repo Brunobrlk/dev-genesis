@@ -17,27 +17,6 @@
     mode: "0755"
   when: mise_install_bash_completion | bool
 
-- name: Check whether usage is installed by mise
-  ansible.builtin.command:
-    cmd: "{{ mise_executable }} where usage"
-  environment: "{{ mise_environment }}"
-  register: mise_usage_check
-  changed_when: false
-  failed_when: false
-  when:
-    - mise_install_bash_completion | bool
-    - mise_install_usage_for_completion | bool
-
-- name: Install usage for mise completions
-  ansible.builtin.command:
-    cmd: "{{ mise_executable }} use -g usage"
-  environment: "{{ mise_environment }}"
-  changed_when: true
-  when:
-    - mise_install_bash_completion | bool
-    - mise_install_usage_for_completion | bool
-    - mise_usage_check.rc != 0
-
 - name: Check whether mise bash completion already exists
   ansible.builtin.stat:
     path: "{{ mise_bash_completion_file }}"
@@ -46,7 +25,7 @@
 
 - name: Generate mise bash completion
   ansible.builtin.shell: >
-    {{ mise_executable | quote }} completion bash --include-bash-completion-lib
+    {{ mise_executable | quote }} completion bash
     > {{ mise_bash_completion_file | quote }}
   args:
     executable: /bin/bash

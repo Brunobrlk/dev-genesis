@@ -3,8 +3,7 @@
   ansible.builtin.assert:
     that:
       - target_distro is defined
-      - target_distro is string
-      - target_distro | length > 0
+      - target_distro in ['fedora', 'debian']
     fail_msg: "The mise role requires Linux and a valid target_distro."
 
 - name: Load mise distro variables
