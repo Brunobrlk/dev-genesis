@@ -10,7 +10,6 @@ confirm_backup: false
 confirm_restore: false
 confirm_nvidia_setup: false
 
-
 # ======================
 # Dotfiles
 # ======================
@@ -34,6 +33,25 @@ detected_machine_name: >-
     | regex_replace('-+$', '')
   }}
 backup_restore_root: "{{ backup_destination_root }}/workstation/{{ detected_machine_name }}/{{ backup_date }}/home"
+
+# ======================
+# Folders
+# ======================
+folders_directories:
+  - path: "{{ ansible_user_dir }}/opt"
+    mode: "0755"
+  - path: "{{ ansible_user_dir }}/opt/appimages"
+    mode: "0755"
+  - path: "{{ ansible_user_dir }}/src"
+    mode: "0755"
+  - path: "{{ ansible_user_dir }}/Development"
+    mode: "0755"
+  - path: "{{ ansible_user_dir }}/.local/bin"
+    mode: "0755"
+  - path: "{{ ansible_user_dir }}/.local/share/dev-genesis"
+    mode: "0755"
+  - path: "{{ ansible_user_dir }}/.local/share/fonts"
+    mode: "0755"
 
 # ======================
 # Mise
