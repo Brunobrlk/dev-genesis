@@ -5,7 +5,6 @@
 target_distro: fedora
 desktop_environment: kde
 display_server: wayland
-dotfiles_profile: modern
 
 confirm_backup: false
 confirm_restore: false

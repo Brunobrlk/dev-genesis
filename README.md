@@ -78,7 +78,6 @@ The workstation inventory declares the machine identity explicitly:
 target_distro: fedora
 desktop_environment: kde
 display_server: wayland
-dotfiles_profile: modern
 ```
 
 The `checkhost` role validates machine identity before running opinionated or destructive setup.
@@ -289,13 +288,13 @@ Host vars:
 target_distro: fedora
 desktop_environment: kde
 display_server: wayland
-dotfiles_profile: modern
 
 confirm_backup: false
 confirm_restore: false
 confirm_nvidia_setup: false
 
 dotfiles_repo_url: "https://github.com/Brunobrlk/dotfiles.git"
+dotfiles_repo_version: master
 
 backup_restore_root: "/run/media/{{ ansible_user_id }}/Bruno/Backups/current"
 ```
