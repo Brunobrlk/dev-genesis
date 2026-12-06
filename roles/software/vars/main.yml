@@ -1,4 +1,3 @@
----
 software_install_allowed_methods:
   - fedora/dnf
   - fedora/copr
