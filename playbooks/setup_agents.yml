@@ -1,0 +1,31 @@
+---
+- name: Setup developer workstation
+  hosts: agents
+  gather_facts: true
+
+  pre_tasks:
+    - name: Validate workstation target
+      ansible.builtin.import_role:
+        name: checkhost
+      vars:
+        checkhost_target: workstation
+      tags: [ always, checkhost ]
+
+  roles:
+    - role: software
+      tags: [ workstation, software ]
+
+    - role: dotfiles
+      tags: [ workstation, dotfiles ]
+
+    - role: mise
+      tags: [ workstation, mise ]
+
+    - role: android_dev
+      tags: [ workstation, android_dev ]
+
+    - role: docker
+      tags: [ workstation, docker ]
+
+    - role: tmux
+      tags: [ workstation, tmux ]

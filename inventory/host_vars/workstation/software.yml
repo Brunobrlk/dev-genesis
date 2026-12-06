@@ -1,0 +1,213 @@
+---
+software_install:
+  fedora:
+    - method: fedora/dnf
+      package: bat
+
+    - method: fedora/dnf
+      package: btop
+
+    - method: fedora/dnf
+      package: curl
+
+    - method: fedora/dnf
+      package: wget
+
+    - method: fedora/dnf
+      package: git
+
+    - method: fedora/dnf
+      package: jq
+
+    - method: fedora/dnf
+      package: make
+
+    - method: fedora/dnf
+      package: cmake
+
+    - method: fedora/dnf
+      package: gcc
+
+    - method: fedora/dnf
+      package: gcc-c++
+
+    - method: fedora/dnf
+      package: clang
+
+    - method: fedora/dnf
+      package: ninja-build
+
+    - method: fedora/dnf
+      package: clang-tools-extra
+
+    - method: fedora/dnf
+      package: unzip
+
+    - method: fedora/dnf
+      package: tar
+
+    - method: fedora/dnf
+      package: fzf
+
+    - method: fedora/dnf
+      package: ripgrep
+
+    - method: fedora/dnf
+      package: fd-find
+
+    - method: fedora/dnf
+      package: neovim
+
+    - method: fedora/dnf
+      package: translate-shell
+
+    - method: fedora/dnf
+      package: trash-cli
+
+    - method: fedora/dnf
+      package: rofi
+
+    - method: fedora/dnf
+      package: rofimoji
+
+    - method: fedora/dnf
+      package: fastfetch
+
+    - method: fedora/dnf
+      package: alacritty
+
+    - method: fedora/dnf
+      package: diff-so-fancy
+
+    - name: brave
+      method: fedora/rpm_repository
+      package: brave-browser
+      repo:
+        mode: repofile_url
+        filename: brave-browser.repo
+        url: https://brave-browser-rpm-release.s3.brave.com/brave-browser.repo
+
+    - name: dbeaver
+      method: fedora/github_release_rpm
+      package: dbeaver-ce
+      github_repo: dbeaver/dbeaver
+      asset_pattern: dbeaver-ce-{version}-linux-x86_64.rpm
+      gpg_check: false
+
+    - name: scrcpy
+      method: fedora/copr
+      copr: zeno/scrcpy
+      package: scrcpy
+
+    - name: starship
+      method: fedora/copr
+      copr: atim/starship
+      package: starship
+
+    - name: yazi
+      method: fedora/copr
+      copr: lihaohong/yazi
+      package: yazi
+
+    - name: jetbrains_mono_nerdfont
+      method: multiplatform/github_release_archive
+      github_repo: ryanoasis/nerd-fonts
+      asset_pattern: JetBrainsMono.zip
+      destination: "{{ ansible_user_dir }}/.local/share/fonts/JetBrainsMono"
+      update_font_cache: true
+  debian:
+    - method: debian/apt
+      package: bat
+
+    - method: debian/apt
+      package: btop
+
+    - method: debian/apt
+      package: curl
+
+    - method: debian/apt
+      package: wget
+
+    - method: debian/apt
+      package: git
+
+    - method: debian/apt
+      package: jq
+
+    - method: debian/apt
+      package: make
+
+    - method: debian/apt
+      package: cmake
+
+    - method: debian/apt
+      package: g++
+
+    - method: debian/apt
+      package: clang
+
+    - method: debian/apt
+      package: ninja-build
+
+    - method: debian/apt
+      package: gcc
+
+    - method: debian/apt
+      package: unzip
+
+    - method: debian/apt
+      package: tar
+
+    - method: debian/apt
+      package: fzf
+
+    - method: debian/apt
+      package: ripgrep
+
+    - method: debian/apt
+      package: fd-find
+
+    - name: postman
+      method: multiplatform/archive_to_opt
+      url: https://dl.pstmn.io/download/latest/linux64
+      archive_name: postman.tar.gz
+      destination: "{{ ansible_user_dir }}/opt/postman"
+      strip_components: 1
+      creates: "{{ ansible_user_dir }}/opt/postman/Postman"
+
+    - name: jetbrains_mono_nerdfont
+      method: multiplatform/github_release_archive
+      github_repo: ryanoasis/nerd-fonts
+      asset_pattern: JetBrainsMono.zip
+      destination: "{{ ansible_user_dir }}/.local/share/fonts/JetBrainsMono"
+      update_font_cache: true
+
+software_remove:
+  fedora:
+    - name: fedora-installer-flatpak-leftovers
+      method: fedora/dnf
+      packages:
+        - slitherer
+        - anaconda-live
+        - anaconda-tui
+        - anaconda-webui
+        - kdump-anaconda-addon
+        - anaconda-core
+        - plasma-welcome-fedora
+        - plasma-discover-flatpak
+        - flatpak-kcm
+        - fedora-flathub-remote
+        - flatpak
+        - flatpak-libs
+
+    - name: snapd
+      method: fedora/dnf
+      package: snapd
+
+  debian:
+    - method: debian/apt
+      package: snapd
+
+    - method: debian/apt
+      package: flatpak
+
