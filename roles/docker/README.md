@@ -4,7 +4,7 @@ Installs and configures **Docker Engine**, including repository configuration, p
 
 ### Requirements
 
-- None
+- Supported Linux distributions: Fedora and Debian (`target_distro`).
 
 ### Vars
 

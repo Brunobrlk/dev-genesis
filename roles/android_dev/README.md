@@ -4,9 +4,10 @@ Installs and configures android components
 
 ### Requirements
 
-- **Java**-compatible version with cmdline-tools(sdkmanager, avdmanager):
-  - If you use `mise` or other method that requires dynamically loading JAVA on the PATH. Use `android_environment_path`. ie:
-    - `android_environment_path: "{{ ansible_env.HOME }}/.local/share/mise/shims:{{ ansible_env.PATH }}"`
+- Supported Linux distributions: Fedora and Debian (`target_distro`).
+- Dependencies: **Java**-compatible version with cmdline-tools(sdkmanager, avdmanager):
+    - If you use `mise` or other method that requires dynamically loading JAVA on the PATH. Use `android_environment_path`. ie:
+      - `android_environment_path: "{{ ansible_env.HOME }}/.local/share/mise/shims:{{ ansible_env.PATH }}"`
 
 ### Vars
 

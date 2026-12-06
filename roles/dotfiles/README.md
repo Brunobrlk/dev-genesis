@@ -4,7 +4,8 @@ Clone and installs a **Dotfiles repo**, by running the root `install.sh` script 
 
 ### Requirements
 
-- Software role
+- Supported Linux distributions: Fedora and Debian (`target_distro`).
+- Dependencies: Software role
 
 ### Vars
 

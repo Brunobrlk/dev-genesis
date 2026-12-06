@@ -4,7 +4,8 @@ Installs tmux and optionally the TPM plugin manager and Catppuccin theme plugin.
 
 ### Requirements
 
-- Software role
+- Supported Linux distributions: Fedora and Debian (`target_distro`).
+- Dependencies: Software role
 
 ### Vars
 

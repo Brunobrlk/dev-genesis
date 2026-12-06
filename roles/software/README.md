@@ -9,7 +9,7 @@ It can also work as an api for other roles. By just importing the right task, ot
 
 ### Requirements
 
-- Software role
+- Supported Linux distributions: Fedora and Debian (`target_distro`).
 
 ### Vars
 

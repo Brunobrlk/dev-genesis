@@ -7,8 +7,8 @@ Installs mise and optionally its tools using the global `~/.config/mise/config.t
 
 ### Requirements
 
-- Software role (used to install mise).
 - Supported Linux distributions: Fedora and Debian (`target_distro`).
+- Dependencies: Software role
 
 ### Vars
 
