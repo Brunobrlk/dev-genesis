@@ -1,63 +1,63 @@
 # Software role
 
-Installs and removes software using an unified api for multiple methods present on different distros as well as multiplatform
-It can also work as an api for other roles. By just importing the right task, other roles can install software/dependencies easily
+Installs and removes software through a unified API that supports multiple package managers, distribution-specific methods, and multiplatform installation methods.
+
+The role can also be used as an API by other roles. They can include the appropriate task to install software or dependencies without implementing installation logic themselves.
+
+**Supported methods:**
 
 - Debian: `debian/apt`, `debian/ppa`, `debian/deb_url`, `debian/apt_repository`, `debian/github_release_deb`
 - Fedora: `fedora/dnf`, `fedora/copr`, `fedora/rpm_url`, `fedora/rpm_repository`, `fedora/github_release_rpm`
-- Multiplatform: `multiplatform/appimage`, `multiplatform/archive_to_opt`, `multiplatform/github_release_archive`, `multiplatform/remote_script`
+- Multiplatform: `multiplatform/package`, `multiplatform/appimage`, `multiplatform/archive_to_opt`, `multiplatform/github_release_archive`, `multiplatform/remote_script`
 
 ### Requirements
 
-- Supported Linux distributions: Fedora and Debian (`target_distro`).
+- Supported distributions: Fedora and Debian.
+- `target_distro` must be set to `fedora` or `debian`.
 
 ### Vars
 
-Inside the project root, The role looks for a `vars/software/<target_distro>/` folder containing `install.yml` and `remove.yml` files:
+Software catalogs are defined by the consuming project, usually in inventory variables. The role does not maintain its own software catalog.
 
-```text
-vars/software/
-├── debian
-│   ├── install.yml
-│   └── remove.yml
-└── fedora
-    ├── install.yml
-    └── remove.yml
-```
+- `software_install`: Dictionary containing software entries grouped by distribution. Each entry uses one of the supported installation methods.
+- `software_remove`: Dictionary containing software entries grouped by distribution. Each entry uses one of the supported removal methods.
 
-Each file contains a software list under `software_install` using the available methods, to either install and remove them.
-If `target_distro=fedora`, then `fedora/install.yml` and `fedora/remove.yml` will be picked.
-
-Just list them and the role will install using the specified method:
+Both variables default to empty dictionaries. Each distribution key is optional; a missing entry is treated as an empty list. Example:
 
 ```yaml
 ---
 software_install:
-  - method: fedora/dnf
-    package: bat
+  fedora:
+    - method: fedora/dnf
+      package: bat
 
-  - name: brave
-    method: fedora/rpm_repository
-    package: brave-browser
-    repo:
-      mode: repofile_url
-      filename: brave-browser.repo
-      url: https://brave-browser-rpm-release.s3.brave.com/brave-browser.repo
+    - name: brave
+      method: fedora/rpm_repository
+      package: brave-browser
+      repo:
+        mode: repofile_url
+        filename: brave-browser.repo
+        url: https://brave-browser-rpm-release.s3.brave.com/brave-browser.repo
 
-  - name: dbeaver
-    method: fedora/github_release_rpm
-    package: dbeaver-ce
-    github_repo: dbeaver/dbeaver
-    asset_pattern: dbeaver-ce-{version}-linux-x86_64.rpm
-    gpg_check: false
+    - name: dbeaver
+      method: fedora/github_release_rpm
+      package: dbeaver-ce
+      github_repo: dbeaver/dbeaver
+      asset_pattern: dbeaver-ce-{version}-linux-x86_64.rpm
+      gpg_check: false
 
-  - name: yazi
-    method: fedora/copr
-    copr: lihaohong/yazi
-    package: yazi
+    - name: yazi
+      method: fedora/copr
+      copr: lihaohong/yazi
+      package: yazi
+
+software_remove:
+  fedora:
+    - method: fedora/dnf
+      package: snapd
 ```
 
-### Example Playbook
+### Example playbook
 
 ```yaml
 ---
@@ -69,9 +69,11 @@ software_install:
     - role: software
 ```
 
-### Example API
+The inventory must define `target_distro` and the desired software catalogs.
 
-Vars:
+### Example API usage
+
+Other roles can use the software role's task files directly through `include_role`. Define a list of dependencies:
 
 ```yaml
 roleX_dependencies:
@@ -81,13 +83,14 @@ roleX_dependencies:
       - git
       - rsync
       - bash
+
   - name: mise
     method: fedora/copr
     copr: jdxcode/mise
     package: mise
 ```
 
-Task:
+Include the installation API:
 
 ```yaml
 - name: Install dependencies
